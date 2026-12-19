@@ -1,0 +1,10 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowUpRight, BookOpenText } from "lucide-react";
+import { PageIntro, PrimaryCta, blogPosts } from "../components/SiteContent";
+import { pageHead } from "../lib/seo";
+
+export const Route = createFileRoute("/blog")({ head: () => pageHead("Travel Planning Guides | Sky Orbits LLP Blog", "Practical, general guidance for corporate transport, employee commutes, airport transfers and fleet planning."), component: BlogPage });
+
+function BlogPage() {
+  return <><PageIntro eyebrow="Ideas for the road" title="Planning travel that works better for people." description="A growing collection of general planning notes for employee transportation, business travel and group journeys." /><section className="site-container py-14 sm:py-20"><div className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground"><BookOpenText size={17} /> Practical guides from Sky Orbits</div><div className="grid gap-5 md:grid-cols-2">{blogPosts.map((post) => <article key={post.slug} className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm transition hover:-translate-y-1 hover:shadow-lg"><img src={`https://images.unsplash.com/${post.image}?auto=format&fit=crop&w=1000&h=560&q=80`} alt="" width="1000" height="560" loading="lazy" className="aspect-[16/9] w-full object-cover" /><div className="flex h-full flex-col p-6 sm:p-8"><div className="flex items-center justify-between gap-3 text-xs font-bold uppercase tracking-[0.13em] text-brand-orange"><span>{post.category}</span><span className="shrink-0 text-muted-foreground">{post.date}</span></div><h2 className="display-title mt-5 text-2xl font-bold leading-tight">{post.title}</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">{post.excerpt}</p><Link to="/blog/$slug" params={{ slug: post.slug }} className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-primary">Read guide <ArrowUpRight size={16} /></Link></div></article>)}</div></section><PrimaryCta /></>;
+}

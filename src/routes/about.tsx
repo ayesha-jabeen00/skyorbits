@@ -1,0 +1,20 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { ArrowRight, Compass, HeartHandshake, Target } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { PageIntro, PrimaryCta, SectionHeading } from "../components/SiteContent";
+import { pageHead } from "../lib/seo";
+
+export const Route = createFileRoute("/about")({ head: () => pageHead("About Sky Orbits LLP | Hyderabad", "Meet Sky Orbits LLP, a Hyderabad-based corporate and employee transportation company."), component: AboutPage });
+
+function AboutPage() {
+  return <>
+    <PageIntro eyebrow="About Sky Orbits" title="Good journeys begin with understanding." description="Sky Orbits LLP is a Hyderabad-based corporate cab and employee transportation company. We bring a thoughtful, people-first approach to planning business journeys." />
+    <section className="site-container grid gap-10 py-14 sm:py-20 lg:grid-cols-[1fr_0.85fr] lg:items-center">
+      <div><SectionHeading eyebrow="Who we are" title="A local team, focused on the way people move." description="From our office in Gachibowli, we work with organisations to understand the routes, schedules and journeys that make their workday possible. Every request starts with a conversation about the details that matter to your team." /><div className="mt-7"><Link to="/quote" className="inline-flex items-center gap-2 text-sm font-bold text-primary">Start a conversation <ArrowRight size={16} /></Link></div></div>
+      <div className="rounded-3xl border border-border bg-secondary/60 p-7 sm:p-9"><p className="text-xs font-bold uppercase tracking-[0.17em] text-brand-orange">Sky Orbits LLP</p><p className="display-title mt-3 text-2xl font-bold">“The world moves with us.”</p><p className="mt-4 leading-7 text-muted-foreground">Our name reflects a simple idea: thoughtful connections help people and businesses keep moving forward.</p><div className="mt-7 border-t border-border pt-5 text-sm leading-6"><span className="font-semibold">Registered and corporate office</span><address className="mt-1 not-italic text-muted-foreground">Gayathri Nest, Flat No. 502<br />Telecom Nagar, Gachibowli<br />Hyderabad 500032</address></div></div>
+    </section>
+    <section className="bg-secondary/45 py-14 sm:py-20"><div className="site-container"><SectionHeading eyebrow="What guides us" title="Our intent, in three parts." /><div className="mt-8 grid gap-4 md:grid-cols-3">{[["Our vision", "Help organisations make everyday travel a more considered part of the working day.", Compass], ["Our mission", "Listen to each organisation’s needs and coordinate journeys with clarity and care.", Target], ["Our values", "Build trust through communication, responsibility and attention to the people taking the journey.", HeartHandshake]].map(([heading, copy, Icon]) => { const Visual = Icon as typeof Compass; return <article key={String(heading)} className="rounded-3xl border border-border bg-card p-6"><Visual size={23} className="text-brand-orange" /><h2 className="display-title mt-5 text-xl font-bold">{String(heading)}</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">{String(copy)}</p></article>; })}</div></div></section>
+    <section className="site-container py-14 sm:py-20"><div className="rounded-3xl border border-border bg-card p-6 sm:p-9"><p className="text-xs font-bold uppercase tracking-[0.17em] text-brand-orange">Company details</p><h2 className="display-title mt-3 text-2xl font-bold">Registered in Hyderabad</h2><p className="mt-4 max-w-3xl leading-7 text-muted-foreground">Sky Orbits LLP is the company name used for its corporate and registered office in Gachibowli, Hyderabad. Registration number and other statutory details are not published here because they were not provided.</p></div></section>
+    <PrimaryCta title="Let’s make your next journey a little easier." />
+  </>;
+}

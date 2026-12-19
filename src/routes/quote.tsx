@@ -1,0 +1,10 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { InquiryPanel, PageIntro, ContactDetails } from "../components/SiteContent";
+import { pageHead } from "../lib/seo";
+
+export const Route = createFileRoute("/quote")({ head: () => pageHead("Request a Corporate Travel Quote | Sky Orbits", "Share your route and travel details with Sky Orbits LLP to request a corporate cab or employee transportation quote."), component: QuotePage });
+
+function QuotePage() {
+  return <><PageIntro eyebrow="Get a quote" title="Tell us where your team needs to go." description="Share the route, timing and passenger details. Your enquiry will be recorded securely, and WhatsApp will open with your trip details ready for you to review and send." /><section className="site-container grid gap-7 py-12 sm:py-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-start"><InquiryPanel /><aside className="space-y-5 lg:sticky lg:top-32"><div className="rounded-3xl border border-border bg-secondary/50 p-6"><h2 className="display-title text-xl font-bold">Your trip, priced with care.</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">We don’t publish unconfirmed rates. Share your itinerary and the team can confirm availability and pricing for your specific route.</p><ul className="mt-5 grid gap-3 text-sm">{["Pickup and drop-off", "Travel time and date", "Preferred vehicle", "Passenger and luggage needs"].map((item) => <li key={item} className="flex items-center gap-2"><CheckCircle2 size={16} className="shrink-0 text-brand-orange" />{item}</li>)}</ul></div><ContactDetails /><a href="tel:+919989020777" className="inline-flex items-center gap-2 text-sm font-semibold text-primary">Prefer to call? 99890 20777 <ArrowRight size={15} /></a></aside></section></>;
+}

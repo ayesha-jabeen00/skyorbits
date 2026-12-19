@@ -14,7 +14,58 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      enquiry_submissions: {
+        Row: {
+          company: string | null
+          created_at: string
+          dropoff: string | null
+          email: string | null
+          enquiry_type: string
+          id: string
+          message: string | null
+          name: string
+          passengers: number | null
+          phone: string
+          pickup: string | null
+          requested_date: string | null
+          requested_time: string | null
+          vehicle_type: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          company?: string | null
+          created_at?: string
+          dropoff?: string | null
+          email?: string | null
+          enquiry_type?: string
+          id?: string
+          message?: string | null
+          name: string
+          passengers?: number | null
+          phone: string
+          pickup?: string | null
+          requested_date?: string | null
+          requested_time?: string | null
+          vehicle_type?: string | null
+        }
+        Update: {
+          company?: string | null
+          created_at?: string
+          dropoff?: string | null
+          email?: string | null
+          enquiry_type?: string
+          id?: string
+          message?: string | null
+          name?: string
+          passengers?: number | null
+          phone?: string
+          pickup?: string | null
+          requested_date?: string | null
+          requested_time?: string | null
+          vehicle_type?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

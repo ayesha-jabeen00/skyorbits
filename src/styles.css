@@ -72,29 +72,35 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-orange: var(--brand-orange);
+  --font-display: "Montserrat", sans-serif;
+  --font-body: "Inter", sans-serif;
 }
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --background: oklch(0.99 0.005 247);
+  --foreground: oklch(0.2 0.05 264);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.2 0.05 264);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.208 0.042 265.755);
+  --primary: oklch(0.26 0.11 264);
   --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
+  --secondary: oklch(0.955 0.015 250);
+  --secondary-foreground: oklch(0.26 0.11 264);
+  --muted: oklch(0.955 0.015 250);
+  --muted-foreground: oklch(0.48 0.035 260);
+  --accent: oklch(0.94 0.035 250);
+  --accent-foreground: oklch(0.26 0.11 264);
+  --destructive: oklch(0.56 0.22 27);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --border: oklch(0.9 0.02 255);
+  --input: oklch(0.9 0.02 255);
+  --ring: oklch(0.58 0.12 255);
+  --brand-blue: oklch(0.38 0.18 260);
+  --brand-orange: oklch(0.68 0.2 48);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -118,8 +124,8 @@
   --card-foreground: oklch(0.984 0.003 247.858);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
+  --primary: oklch(0.76 0.1 252);
+  --primary-foreground: oklch(0.16 0.05 264);
   --secondary: oklch(0.279 0.041 260.031);
   --secondary-foreground: oklch(0.984 0.003 247.858);
   --muted: oklch(0.279 0.041 260.031);
@@ -144,6 +150,8 @@
   --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.551 0.027 264.364);
+  --brand-blue: oklch(0.7 0.13 255);
+  --brand-orange: oklch(0.76 0.18 48);
 }
 
 @layer base {
@@ -154,5 +162,21 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-body);
   }
 }
+
+html { scroll-behavior: smooth; }
+::selection { background: color-mix(in oklab, var(--brand-blue) 18%, transparent); }
+.site-container { width: min(100% - 2.5rem, 76rem); margin-inline: auto; }
+.display-title { font-family: var(--font-display); letter-spacing: -0.045em; }
+.glass-nav { background: color-mix(in oklab, var(--background) 84%, transparent); backdrop-filter: blur(20px) saturate(145%); }
+.hero-grid { background-image: linear-gradient(to right, color-mix(in oklab, var(--brand-blue) 4%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in oklab, var(--brand-blue) 4%, transparent) 1px, transparent 1px); background-size: 46px 46px; mask-image: linear-gradient(to bottom, black 0%, transparent 85%); }
+.orbit-art { position: relative; isolation: isolate; }
+.orbit-art::before, .orbit-art::after { content: ""; position: absolute; inset: 9% -7%; border: 1px solid color-mix(in oklab, var(--brand-blue) 26%, transparent); border-radius: 50%; transform: rotate(-24deg); z-index: -1; }
+.orbit-art::after { inset: 18% -13%; transform: rotate(26deg); border-color: color-mix(in oklab, var(--brand-orange) 40%, transparent); }
+.orbit-dot { animation: orbit 17s linear infinite; transform-origin: 50% 50%; }
+@keyframes orbit { to { transform: rotate(360deg); } }
+.faq-item[open] > p { animation: faq-in 0.26s ease-out both; }
+@keyframes faq-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }

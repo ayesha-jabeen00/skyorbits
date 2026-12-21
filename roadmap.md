@@ -1,3 +1,4 @@
 - Finish the Sky Orbits pages and contact/quote forms.
 - Verify the app, navigation, responsive fleet filtering and server-side enquiry delivery.
 - Fix any build or browser issues; report anything blocked by the Maps sandbox limitation.
+- Review and apply the complete uploaded website update brief, including the requested fleet, services and social updates.

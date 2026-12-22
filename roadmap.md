@@ -1,4 +1,5 @@
-- Finish the Sky Orbits pages and contact/quote forms.
-- Verify the app, navigation, responsive fleet filtering and server-side enquiry delivery.
-- Fix any build or browser issues; report anything blocked by the Maps sandbox limitation.
-- Review and apply the complete uploaded website update brief, including the requested fleet, services and social updates.
+- Replace the navbar, footer, loading and tab logos; add the official email, branded social links and WhatsApp marks.
+- Add one editable fleet data file, vehicle detail pages, a responsive comparison for up to three vehicles, and retain fleet filters.
+- Rework the home hero and services page; add the image-led `/corporate` page, corporate enquiry form and sample-capacity fleet planner.
+- Add clearly labelled editable testimonial placeholders and keep all cautious safety wording in one editable file with launch TODOs.
+- Verify routes, forms, comparison and calculator behaviour across desktop and mobile; report any delivery or Maps checks that remain unavailable.

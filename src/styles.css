@@ -180,3 +180,11 @@ html { scroll-behavior: smooth; }
 .faq-item[open] > p { animation: faq-in 0.26s ease-out both; }
 @keyframes faq-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
+
+.hero-photo { background-size: cover; background-position: center; animation: zoom 8s ease-out both; }
+.hero-shade { background: linear-gradient(90deg, rgb(8 25 70 / .92), rgb(8 25 70 / .55) 60%, rgb(234 108 20 / .35)); }
+.slide-in { animation: rise .7s ease-out both; }
+@keyframes zoom { from { transform: scale(1.1); } }
+@keyframes rise { from { opacity: 0; translate: 0 24px; } }
+@supports (animation-timeline: view()) { main section + section > div { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 30%; } }
+@media (prefers-reduced-motion: reduce) { .hero-photo, .slide-in, main section > div { animation: none; } }

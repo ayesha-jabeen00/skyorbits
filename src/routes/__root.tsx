@@ -84,7 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Sky Orbits LLP | Corporate Travel, Thoughtfully in Motion" },
-      { name: "description", content: "Corporate employee transportation, airport transfers and group travel in Hyderabad, coordinated with care by Sky Orbits LLP." },
+      { name: "description", content: "Corporate employee transportation, employee cabs and group travel in Hyderabad, coordinated with care by Sky Orbits LLP." },
       { name: "author", content: "Lovable" },
       { property: "og:title", content: "Sky Orbits LLP | The world moves with us" },
       { property: "og:description", content: "Reliable corporate mobility and employee transportation in Hyderabad." },

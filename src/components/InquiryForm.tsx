@@ -1,26 +1,45 @@
 import { useState, type FormEvent } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, CheckCircle2, LoaderCircle } from "lucide-react";
 import { buildWhatsAppMessage, enquirySchema, type EnquiryInput } from "../lib/enquiry-schema";
-import { submitEnquiry } from "../lib/enquiries.functions";
 
 const fieldClass = "mt-2 w-full rounded-xl border border-input bg-background px-4 py-3 text-sm text-foreground outline-hidden transition placeholder:text-muted-foreground/75 focus:border-primary focus:ring-3 focus:ring-primary/15";
 
 type EnquiryType = "quote" | "contact" | "callback";
 
+const WEB3FORMS_KEY = "04e855a7-e939-4f28-b907-90ff8abd7392";
+
+async function sendEnquiry({ data }: { data: EnquiryInput }) {
+  if (data.trap) return { success: true };
+
+  const response = await fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({
+      access_key: WEB3FORMS_KEY,
+      subject: `New Sky Orbits ${data.enquiryType} enquiry`,
+      from_name: "Sky Orbits Website",
+      name: data.name,
+      phone: data.phone,
+      email: data.email || undefined,
+      message: buildWhatsAppMessage(data),
+    }),
+  });
+
+  const result = await response.json();
+  if (!result.success) throw new Error("Submission failed");
+  return { success: true };
+}
+
 export function InquiryForm({ type = "quote", compact = false }: { type?: EnquiryType; compact?: boolean }) {
-  const saveEnquiry = useServerFn(submitEnquiry);
-  const mutation = useMutation({ mutationFn: saveEnquiry });
+  const mutation = useMutation({ mutationFn: sendEnquiry });
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [saved, setSaved] = useState(false);
-  const [ownerAlertSent, setOwnerAlertSent] = useState<boolean | null>(null);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSaved(false);
-    setOwnerAlertSent(null);
     const form = event.currentTarget;
     const values: EnquiryInput = {
       enquiryType: type,
@@ -57,7 +76,6 @@ export function InquiryForm({ type = "quote", compact = false }: { type?: Enquir
       const result = await mutation.mutateAsync({ data: parsed.data });
       if (result.success) {
         setSaved(true);
-        setOwnerAlertSent(result.ownerAlertSent);
         form.reset();
       }
     } catch {
@@ -71,14 +89,13 @@ export function InquiryForm({ type = "quote", compact = false }: { type?: Enquir
     <div>
       {saved ? (
         <div role="status" className="rounded-2xl border border-primary/20 bg-primary/5 p-5 text-sm leading-6">
-          <div className="flex items-center gap-2 font-semibold text-primary"><CheckCircle2 size={18} /> Your enquiry has been recorded.</div>
-          <p className="mt-2 text-muted-foreground">{type === "quote" ? "WhatsApp opened with your trip details ready to review and send." : "Thank you for contacting Sky Orbits LLP."}</p>
-          {ownerAlertSent === false && <p className="mt-2 text-muted-foreground">The request is saved, but an email alert to the project owner could not be confirmed.</p>}
+          <div className="flex items-center gap-2 font-semibold text-primary"><CheckCircle2 size={18} /> Thank you! We have received your enquiry.</div>
+          <p className="mt-2 text-muted-foreground">{type === "quote" ? "WhatsApp opened with your trip details ready to review and send." : "Our team will contact you."}</p>
           {type === "quote" && <a className="mt-3 inline-flex items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline" href="https://wa.me/919989020777" target="_blank" rel="noreferrer">Continue in WhatsApp <ArrowUpRight size={15} /></a>}
         </div>
       ) : (
         <form onSubmit={handleSubmit} noValidate className="space-y-5">
-          {!compact && <div><h2 className="display-title text-2xl font-bold tracking-tight sm:text-3xl">{title}</h2><p className="mt-2 text-sm leading-6 text-muted-foreground">Fields marked * are needed to get started. Your trip details are securely recorded.</p></div>}
+          {!compact && <div><h2 className="display-title text-2xl font-bold tracking-tight sm:text-3xl">{title}</h2><p className="mt-2 text-sm leading-6 text-muted-foreground">Fields marked * are needed to get started. Your details are sent to our team.</p></div>}
           {compact && <h3 className="display-title text-xl font-bold">{title}</h3>}
 
           <div className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true"><label htmlFor={`website-${type}`}>Leave this field empty</label><input id={`website-${type}`} name="website" tabIndex={-1} autoComplete="off" /></div>
@@ -100,7 +117,7 @@ export function InquiryForm({ type = "quote", compact = false }: { type?: Enquir
             </>}
           </div>
           {!compact && type !== "callback" && <label className="block text-sm font-medium" htmlFor={`message-${type}`}>{type === "quote" ? "Anything else we should know?" : "Message"}<textarea id={`message-${type}`} name="message" className={`${fieldClass} min-h-28 resize-y`} maxLength={2000} placeholder="Share any details that will help us understand your request." /></label>}
-          {mutation.isError && <p role="alert" className="rounded-xl bg-destructive/10 p-3 text-sm text-destructive">We couldn’t save your enquiry just now. Please try again or call 99890 20777.</p>}
+          {mutation.isError && <p role="alert" className="rounded-xl bg-destructive/10 p-3 text-sm text-destructive">We couldn’t send your enquiry just now. Please try again or call 99890 20777.</p>}
           <button type="submit" disabled={mutation.isPending} className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-sm transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto">
             {mutation.isPending ? <><LoaderCircle size={17} className="animate-spin" /> Sending…</> : <>{type === "quote" ? "Request my quote" : type === "callback" ? "Request a callback" : "Send enquiry"}<ArrowUpRight size={16} /></>}
           </button>
